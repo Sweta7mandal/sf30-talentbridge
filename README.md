@@ -34,3 +34,23 @@ Learned how custom objects, fields, and relationships help organize business-spe
 Also understood the difference between a Field Label (user-friendly name) and an API Name (unique technical name).
 
 **Progress:** Day 2 completed. Moving towards building a complete TalentBridge Recruitment Management Application.
+
+## Day 3 - Candidates and Applications
+
+### What I Built
+- Created a Candidate custom object to manage candidate information.
+- Added fields for Email and Total Experience.
+- Created an Application junction object to connect Candidates with Job Openings.
+- Established two Master-Detail Relationships between Candidate, Job Opening, and Application.
+- Added a Stage picklist to track the recruitment process: Applied, Screening, Interview, Offered, Hired, and Rejected.
+- Created a Roll-Up Summary field (Applicant Count) to automatically count applications for each job opening.
+- Added three candidate records and created their corresponding applications.
+
+### Key Learning
+Understood how Junction Objects establish Many-to-Many relationships in Salesforce and how Master-Detail Relationships enable Roll-Up Summary calculations.
+
+### Practical Result
+Successfully connected candidates with their respective job openings and verified that the QA Engineer position displays an Applicant Count of 2.
+
+### Progress
+Day 3 completed! Continuing to build the TalentBridge Recruitment Management Application.
