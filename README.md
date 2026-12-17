@@ -54,3 +54,20 @@ Successfully connected candidates with their respective job openings and verifie
 
 ### Progress
 Day 3 completed! Continuing to build the TalentBridge Recruitment Management Application.
+
+## Day 4 - Rules That Protect the Data
+
+### What I Built
+- Created a validation rule on Candidate to prevent negative experience values.
+- Added a validation rule on Application to prevent new applications for closed job openings.
+- Created a cross-object Formula field (Meets Experience) to compare candidate experience with the minimum experience required for a job.
+- Tested the rules using different candidate and job records.
+
+### Key Learning
+Learned how Salesforce Validation Rules maintain data accuracy and prevent invalid records. Also explored Cross-Object Formula fields to retrieve and compare data across related objects.
+
+### Practical Outcome
+Improved data quality in the TalentBridge recruitment system by preventing incorrect experience values and applications for closed positions.
+
+### Progress
+Day 4 completed! Continuing to build a reliable and efficient Recruitment Management Application.
