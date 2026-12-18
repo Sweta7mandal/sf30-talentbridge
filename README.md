@@ -71,3 +71,95 @@ Improved data quality in the TalentBridge recruitment system by preventing incor
 
 ### Progress
 Day 4 completed! Continuing to build a reliable and efficient Recruitment Management Application.
+
+# Day 5 – Salesforce Security & Access Management
+## Overview
+
+On Day 5 of my Salesforce Admin Challenge, I learned and implemented Salesforce Security & Access Management using Profiles, Permission Sets, and Field-Level Security (FLS).
+The main objective was to provide different levels of access to Hiring Managers and Recruiters in a Hiring Management application.
+
+## 1. Create a Hiring Manager User
+
+Created a new Salesforce user with the following configuration:
+- User Name: Hiring Manager
+- User License: Salesforce
+- Profile: Standard User
+This user was created to test different access levels.
+
+## 2. Configure Field-Level Security (FLS)
+
+Configured Field-Level Security for the Stage field on the Application object.
+For the Standard User profile:
+- Visible: Enabled
+- Read-Only: Enabled
+
+**Result:** Hiring Managers can view the Application Stage but cannot edit it through Field-Level Security.
+
+## 3. Create Permission Set – TB Hiring Manager
+
+Created a Permission Set named `TB Hiring Manager`.
+Configured the following permissions:
+
+**Job Opening**
+- Read: Enabled
+
+**Candidate**
+- Read: Enabled
+
+**Application**
+- Read: Enabled
+Assigned the Permission Set to the Hiring Manager user.
+
+**Expected Result:**
+The Hiring Manager can view Job Opening, Candidate, and Application records but cannot edit the Application Stage field.
+
+## 4. Create Permission Set – TB Recruiter
+
+Created another Permission Set named `TB Recruiter`.
+Configured the following permissions:
+
+**Job Opening**
+- Read: Enabled
+- Create: Enabled
+- Edit: Enabled
+
+**Candidate**
+- Read: Enabled
+- Create: Enabled
+- Edit: Enabled
+
+**Application**
+- Read: Enabled
+- Create: Enabled
+- Edit: Enabled
+
+## 5. Configure Field Permissions for Recruiter
+
+Updated Field-Level Permissions for the Application object's Stage field.
+- Read Access: Enabled
+- Edit Access: Enabled
+This allows Recruiters to edit the Application Stage, provided other access restrictions also permit it.
+
+## 6. Permission Set Assignment
+
+Practiced assigning and removing Permission Sets from users.
+- Assigned `TB Hiring Manager` to the Hiring Manager user.
+- Assigned `TB Recruiter` temporarily for testing.
+- Removed `TB Recruiter` after testing to restore the original Hiring Manager access.
+
+## Key Concepts Learned
+
+- Salesforce User Management
+- Profiles and Permission Sets
+- Object-Level Security
+- Field-Level Security (FLS)
+- Permission Set Assignment
+- Role-Based Access Control
+
+## Conclusion
+
+Day 5 helped me understand how Salesforce controls user access through Profiles, Permission Sets, and Field-Level Security.
+I also learned how multiple Permission Sets can provide additional permissions to users without changing their existing Profile.
+
+**Learning:** Profiles provide baseline access, while Permission Sets extend user permissions when additional access is required.
+
