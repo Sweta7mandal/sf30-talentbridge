@@ -233,4 +233,27 @@ Learned the difference between standard Apex DML operations and partial-success 
 
 **Day 7 Completed!** 🚀
 
+# Day 8 – Duplicate Candidate Detection
+
+## Overview
+Today, I practiced identifying duplicate Candidate records in Salesforce using Apex. The main focus was email normalization and grouping records to detect duplicates, even when email addresses have different letter cases.
+
+## What I Practiced
+- Created an Apex class `CandidateDuplicates`.
+- Used `Map<String, List<Candidate__c>>` to group candidates by email.
+- Used `trim()` and `toLowerCase()` to normalize email addresses.
+- Used `Set<String>` to identify duplicate email addresses.
+- Executed the Apex class using Execute Anonymous.
+
+## Practical Result
+Successfully identified duplicate email addresses for Priya Sharma and Priya S, even though their email addresses had different letter cases.
+
+Deleted the temporary duplicate record after testing.
+
+## Key Learning
+Learned how to use Apex Collections (Map, List, and Set) and string methods to identify duplicate records efficiently.
+
+**Day 8 Completed!** 🚀
+#Salesforce #Apex #SalesforceDeveloper #PermiesIntelliSF30
+
 
