@@ -210,3 +210,27 @@ This prevents the flow from creating duplicate tasks when an Application is save
 
 ## Conclusion
 Successfully learned how to automate interview scheduling reminders using Salesforce Record-Triggered Flow. This automation helps recruiters track interview activities and reduces manual work.
+
+# Day 7 – Apex DML & Partial Success Handling
+
+Today, I practiced bulk data insertion in Salesforce using Apex DML and learned how to handle validation errors without losing valid records.
+
+## What I Practiced
+- **Bulk Insert:** Created multiple Candidate records using Apex.
+- **Validation Rules:** Tested how Salesforce prevents records with invalid experience values.
+- **All-or-None:** Understood why a normal `insert` operation fails completely if even one record contains invalid data.
+- **Partial Success:** Used `Database.insert(people, false)` to insert valid records while identifying failed records using `Database.SaveResult`.
+- **Related Records:** Created Application records for successfully inserted candidates.
+
+## Practical Results
+- Rahul Verma and Anita Das were inserted successfully.
+- Kiran Kumar's record failed because his experience was negative.
+- Successfully created 2 Application records for the valid candidates.
+- Added Kiran manually with the corrected experience of 1 year.
+
+## Key Learning
+Learned the difference between standard Apex DML operations and partial-success DML operations, along with practical error handling using `Database.SaveResult`.
+
+**Day 7 Completed!** 🚀
+
+
