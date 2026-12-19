@@ -163,3 +163,50 @@ I also learned how multiple Permission Sets can provide additional permissions t
 
 **Learning:** Profiles provide baseline access, while Permission Sets extend user permissions when additional access is required.
 
+# Day 6 – Interview Reminder Automation Using Record-Triggered Flow
+## Objective
+Create an automated interview reminder task whenever an Application record moves to the Interview stage.
+
+## Concepts Learned
+### 1. Record-Triggered Flow
+- Learned how to create a Record-Triggered Flow.
+- Configured the flow on the Application object.
+- Set the trigger to run when a record is created or updated.
+- Added a condition to check whether the Application Stage is Interview.
+
+### 2. Create Records Element
+Used the Create Records element to automatically create a Task.
+Configured the following Task fields:
+- Subject: Schedule interview
+- Related To ID: Application Record ID
+- Priority: High
+- Assigned To ID: Job Opening Owner ID
+- Due Date: Two days from today
+
+### 3. Formula Resource
+Created a Date Formula Resource to calculate the Task due date dynamically.
+Formula:
+```text
+TODAY() + 2
+```
+
+### 4. Entry Condition and Execution
+Configured the flow to run only when a record is updated to meet the condition requirements.
+This prevents the flow from creating duplicate tasks when an Application is saved again without changing its stage.
+
+## Testing
+1. Updated an Application record's Stage to Interview.
+2. Verified that a High-priority Task was automatically created.
+3. Checked the assigned user and due date.
+4. Saved the same record again without changing its stage.
+5. Verified that another task was not created.
+
+## Key Learnings
+- How Record-Triggered Flows automate business processes.
+- How to create related Task records automatically.
+- How to use `$Record` to access triggering record information.
+- How to use Formula Resources for dynamic dates.
+- How to prevent unnecessary duplicate task creation using entry conditions.
+
+## Conclusion
+Successfully learned how to automate interview scheduling reminders using Salesforce Record-Triggered Flow. This automation helps recruiters track interview activities and reduces manual work.
