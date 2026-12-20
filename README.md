@@ -256,4 +256,34 @@ Learned how to use Apex Collections (Map, List, and Set) and string methods to i
 **Day 8 Completed!** 🚀
 #Salesforce #Apex #SalesforceDeveloper #PermiesIntelliSF30
 
+# Day 09 – SOQL Relationship Queries
+
+**PermiesIntelli Salesforce 30-Day Challenge**
+
+### What I Learned
+- Child-to-Parent and Parent-to-Child SOQL relationships.
+- Retrieving related records using `__r` and subqueries.
+- Using `COUNT()` and `GROUP BY` for record aggregation.
+- Working with Apex `AggregateResult`.
+- Using Bind Variables in SOQL queries.
+
+### Hands-on Practice
+- Retrieved related Candidate, Job Opening, and Client records.
+- Fetched Applications associated with Job Openings.
+- Counted Applications by Stage using Aggregate SOQL.
+- Queried Candidates based on minimum experience using Bind Variables.
+
+### Practical Result
+- Successfully executed SOQL relationship queries.
+- Application count: Applied – 5
+
+### Key Takeaway
+Learned how to retrieve related Salesforce records and perform data analysis using SOQL and Apex.
+
+**Status:** Completed ✅
+
+**Next:** Day 10 – PermiesIntelli Salesforce Challenge
+
+#PermiesIntelliSF30 #Salesforce #SOQL #Apex
+
 
