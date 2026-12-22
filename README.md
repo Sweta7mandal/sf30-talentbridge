@@ -286,4 +286,33 @@ Learned how to retrieve related Salesforce records and perform data analysis usi
 
 #PermiesIntelliSF30 #Salesforce #SOQL #Apex
 
+# Day 10 – Upsert & DML Operations
+
+**PermiesIntelli Salesforce 30-Day Challenge**
+
+### What I Learned
+- Configuring External ID fields in Salesforce.
+- Using Upsert to insert or update records.
+- Performing Update, Delete, and Undelete operations using Apex.
+- Handling duplicate External ID scenarios.
+
+### Hands-on Practice
+- Configured Candidate Email as an External ID.
+- Upserted Candidate records using Email as the matching field.
+- Updated Application stages using Apex.
+- Deleted and restored Candidate records.
+- Explored duplicate matching errors during Upsert.
+
+### Key Takeaways
+- Understanding External IDs and record matching.
+- Difference between Insert, Update, and Upsert.
+- Working with Salesforce DML operations.
+- Restoring deleted records using Undelete.
+- Managing duplicate records.
+
+### Day 10 Status
+**Completed** – Practiced Upsert and DML operations using Salesforce Apex.
+**Next:** Day 11 – Continuing the Salesforce 30-Day Challenge.
+#PermiesIntelliSF30 #Salesforce #Apex #DML #Upsert
+
 
