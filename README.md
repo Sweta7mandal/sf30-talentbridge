@@ -315,4 +315,65 @@ Learned how to retrieve related Salesforce records and perform data analysis usi
 **Next:** Day 11 – Continuing the Salesforce 30-Day Challenge.
 #PermiesIntelliSF30 #Salesforce #Apex #DML #Upsert
 
+# Day 11 – Hitting the Limits | Salesforce 30-Day Challenge
+
+## Objective
+Today, I learned about Salesforce Governor Limits and Bulkification. The goal was to understand why Apex code that works for a few records can fail when processing a large number of records.
+
+## 1. Load 150 Candidates
+- Created 1 Job Opening.
+- Inserted 150 Candidate records using a List.
+- Created 150 Application records.
+- Used only 3 DML statements to insert 301 records.
+- Avoided SOQL queries and DML statements inside loops.
+
+## 2. Understanding the Problem – SOQL Inside a Loop
+Tested code written by a previous developer:
+- Queried all Application records.
+- Queried each related Candidate separately inside the loop.
+- Encountered the error:
+`System.LimitException: Too many SOQL queries: 101`
+
+**Why did this happen?**
+The SOQL query inside the loop executed repeatedly for every Application record. This exceeded the synchronous Apex SOQL query limit of 100.
+
+## 3. Fixed the Code – Relationship Query
+Rewrote the code using a relationship query:
+```apex
+for (Application__c a : [
+    SELECT Id, Candidate__r.Total_Experience__c
+    FROM Application__c
+]) {
+    System.debug(a.Candidate__r.Total_Experience__c);
+}
+```
+
+**Result:**
+- Retrieved related Candidate fields directly.
+- Avoided SOQL queries inside the loop.
+- Used one main SOQL query instead of querying each Candidate separately.
+
+## 4. Bonus Challenge – Set and Map
+Rewrote the same logic using `Set<Id>` and `Map<Id, Candidate__c>`.
+
+**What I learned:**
+- `Set<Id>` stores unique Candidate IDs.
+- `Map<Id, Candidate__c>` stores Candidate records using their IDs as keys.
+- `Map.get()` helps retrieve records using their IDs.
+- This approach is useful when records need to be fetched separately and reused in different parts of the logic.
+
+## Key Learnings
+1. Never write SOQL queries inside loops.
+2. Avoid DML statements inside loops.
+3. Use relationship queries to fetch related records.
+4. Use Sets to collect unique IDs.
+5. Use Maps for efficient record access.
+6. Always consider Governor Limits while writing Apex code.
+
+## Day 11 Summary
+
+Today, I understood how Bulkification helps Apex handle multiple records efficiently. I also learned two approaches to avoid SOQL queries inside loops: relationship queries and Set + Map.
+
+**Next:** Day 12 – Continuing my Salesforce learning journey.
+#PermiesIntelliSF30 #Salesforce #Apex #Bulkification #GovernorLimits
 
