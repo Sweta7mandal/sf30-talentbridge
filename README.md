@@ -377,3 +377,62 @@ Today, I understood how Bulkification helps Apex handle multiple records efficie
 **Next:** Day 12 – Continuing my Salesforce learning journey.
 #PermiesIntelliSF30 #Salesforce #Apex #Bulkification #GovernorLimits
 
+# Day 12/30 – Your First Apex Trigger
+
+**PermiesIntelli Salesforce 30-Day Challenge**
+
+## Today's Learning
+Today, I learned how to use Apex Triggers and Handler Classes in Salesforce to implement business logic that cannot be handled easily using validation rules alone.
+The main goal was to prevent duplicate job applications and automatically close a job opening when a candidate gets hired.
+
+## Client Requirements
+
+1. A candidate should not be able to apply twice for the same job.
+2. When an application Stage changes to Hired, the related Job Opening should automatically become Closed.
+
+## What I Built
+
+### 1. ApplicationTriggerHandler Class
+Created an Apex Handler Class named `ApplicationTriggerHandler` to keep business logic separate from the trigger.
+It contains two methods:
+
+**blockDuplicates()**
+- Collects Candidate IDs using a Set.
+- Checks existing applications using SOQL.
+- Creates a unique combination of Candidate ID and Job Opening ID.
+- Uses `addError()` to prevent duplicate applications.
+- Also catches duplicate records within the same batch.
+
+**closeFilledJobs()**
+- Checks whether an Application Stage has changed to Hired.
+- Uses `Trigger.oldMap` to compare old and new values.
+- Collects related Job Opening IDs.
+- Automatically updates their Status to Closed.
+
+### 2. ApplicationTrigger
+
+Created an Apex Trigger named `ApplicationTrigger` on the `Application__c` object.
+
+Trigger events used:
+- `before insert` – To prevent duplicate applications.
+- `after update` – To close the related job when an application becomes Hired.
+  
+## Bonus Challenge
+**Q1. Why does the trigger only call the handler?**
+To keep the trigger simple and maintain business logic separately in a reusable handler class.
+
+**Q2. Why does closeFilledJobs compare with oldMap?**
+To identify when the Stage newly changes to Hired instead of executing the logic on every update.
+
+## Key Learning
+Today I understood why keeping business logic inside a separate handler class makes Apex Triggers cleaner, reusable, and easier to maintain.
+I also learned the importance of bulkification when working with multiple records in Salesforce.
+
+## Next Step
+
+Day 13 – Continuing my Salesforce 30-Day Challenge with PermiesIntelli.
+
+---
+
+**#PermiesIntelliSF30 #Salesforce #ApexTrigger #ApexProgramming #SalesforceDeveloper**
+
