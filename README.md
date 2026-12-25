@@ -436,3 +436,42 @@ Day 13 – Continuing my Salesforce 30-Day Challenge with PermiesIntelli.
 
 **#PermiesIntelliSF30 #Salesforce #ApexTrigger #ApexProgramming #SalesforceDeveloper**
 
+# Day 13 – Prove It Works: Test Classes
+
+## Today's Learning
+Today, I learned how to write Apex Test Classes to test my Application Trigger and verify that it works correctly.
+
+### Tasks Completed
+- Created `ApplicationTriggerTest` Apex test class.
+- Tested duplicate application prevention for the same Job Opening and Candidate.
+- Tested the hiring rule to verify that the Job Opening status changes to Closed when an application reaches Hired.
+- Tested bulk processing by inserting 200 applications at once.
+- Used `Test.startTest()` and `Test.stopTest()` to execute test scenarios.
+
+### Challenge Faced
+Initially, the `hiringClosesTheJob()` test failed because of an issue with updating fields on the Application record.
+**Solution:** Updated a fresh Application record using only its Id and Stage field.
+
+### Bonus Challenge
+- Changed the hiring condition from `Hired` to `Offered` intentionally.
+- Ran the test class and observed that `hiringClosesTheJob()` failed.
+- Restored the original `Hired` condition.
+This helped me understand how test classes catch unexpected changes in business logic.
+
+### Key Learnings
+- Writing Apex Test Classes.
+- Using `@IsTest` and `@TestSetup`.
+- Testing positive and negative scenarios.
+- Bulk testing with 200 records.
+- Understanding Apex Code Coverage.
+
+### Test Results
+- Duplicate Application Test – Passed
+- Hiring Closes the Job Test – Passed
+- 200 Applications Bulk Test – Passed
+
+**Final Result: 3/3 Tests Passed** ✅
+
+### Next Step
+Day 14 – Continuing my Salesforce 30-Day Challenge.
+#PermiesIntelliSF30 #Salesforce #ApexTesting
