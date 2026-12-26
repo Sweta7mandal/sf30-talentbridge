@@ -475,3 +475,25 @@ This helped me understand how test classes catch unexpected changes in business 
 ### Next Step
 Day 14 – Continuing my Salesforce 30-Day Challenge.
 #PermiesIntelliSF30 #Salesforce #ApexTesting
+
+## Day 14 – Break-Fix Lab: The Bulk Hire
+### What I Learned
+- Reproduced a governor limit error while hiring 150 applications at once.
+- Identified SOQL queries and DML statements inside a loop.
+- Fixed the issue using bulkified Apex logic with Set and List.
+- Updated multiple Job records using a single DML statement.
+- Added a test method `hiring150AtOnceClosesTheJob` to verify bulk hiring of 150 applications.
+
+### Problem Faced
+The hiring logic worked for a single application but failed during bulk processing because SOQL and DML operations were inside the loop.
+
+### How I Fixed It
+Collected Job IDs using a Set, removed SOQL and DML from loops, and updated all related Jobs together.
+
+### Bonus Challenge
+Created a 3-line incident report covering the failure, root cause, and prevention through bulk testing.
+
+### Key Learning
+Apex code should always be bulkified to handle multiple records efficiently and stay within Salesforce governor limits.
+
+**Status:** Completed ✅
