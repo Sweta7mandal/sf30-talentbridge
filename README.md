@@ -497,3 +497,61 @@ Created a 3-line incident report covering the failure, root cause, and preventio
 Apex code should always be bulkified to handle multiple records efficiently and stay within Salesforce governor limits.
 
 **Status:** Completed ✅
+
+# Day 15 – Each Client Sees Only Its Own Jobs
+## Objective
+Implement record-level security in Salesforce so that each client's Hiring Manager can access only their own Job Openings using Apex Sharing.
+
+## What I Implemented
+1. **Organization-Wide Defaults (OWD)**
+   - Changed Job Opening internal access to Private.
+   - Application remains Controlled by Parent.
+2. **Apex Sharing Reason**
+   - Created a custom Apex Sharing Reason: `Hiring_Manager`.
+   - This helps maintain sharing access even when the record owner changes.
+3. **Account Configuration**
+   - Created a `Hiring_Manager__c` lookup field on Account.
+   - Related it to the User object.
+   - Assigned a Hiring Manager to Nimbus Software.
+   - Left Orbit Fintech's Hiring Manager field blank.
+4. **Apex Sharing Class**
+   - Created the `JobSharing` Apex class.
+   - Retrieved client Account records and their assigned Hiring Managers.
+   - Created `Job_Opening__Share` records.
+   - Granted Read access using the custom Apex Sharing Reason.
+
+## Apex Execution
+
+Executed the following code using Developer Console → Execute Anonymous:
+
+```java
+JobSharing.shareWithHiringManagers([
+    SELECT Id, Client__c
+    FROM Job_Opening__c
+]);
+```
+
+## Verification
+Used SOQL and `System.debug()` to verify the sharing records.
+
+```sql
+SELECT Id, ParentId, UserOrGroupId,
+       AccessLevel, RowCause
+FROM Job_Opening__Share
+WHERE RowCause = 'Hiring_Manager__c'
+```
+Expected behavior:
+- Nimbus Software's Hiring Manager receives Read access to Nimbus Job Openings.
+- Orbit Fintech's jobs are not shared with Nimbus's Hiring Manager because no Hiring Manager is assigned to Orbit.
+  
+## Key Learnings
+- Understanding Salesforce Organization-Wide Defaults.
+- Implementing Apex Managed Sharing.
+- Working with custom Apex Sharing Reasons.
+- Using `__Share` objects to control record access.
+- Understanding `with sharing` and `without sharing`.
+- Verifying Apex execution using SOQL and debug logs.
+
+## Challenge
+PermiesIntelli Salesforce 30-Day Challenge
+**Next:** Day 16 🚀
