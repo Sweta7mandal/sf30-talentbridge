@@ -555,3 +555,37 @@ Expected behavior:
 ## Challenge
 PermiesIntelli Salesforce 30-Day Challenge
 **Next:** Day 16 🚀
+
+# Day 16/30 — When Things Go Wrong
+
+## Overview
+Today, I implemented Error Handling and Logging in Apex to handle failures gracefully and store technical error details for debugging.
+
+## What I Built
+
+- Created a custom **Error Log** object (`Error_Log__c`).
+- Added Source, Severity, and Message fields.
+- Created a custom `ApplicationException` class.
+- Developed a reusable `Logger` class to save exception messages and stack traces.
+- Created `StageService` to validate application stages and handle failed updates.
+
+## Testing
+**1. Invalid Stage**
+
+Passed `Interviewing` instead of a valid stage.
+
+Expected message:
+`Unknown stage: Interviewing`
+
+**2. Failed Update**
+- Deleted a Load Test Application record.
+- Tried updating the deleted record using `StageService.moveAll()`.
+- The DML operation failed.
+- The exception was caught and logged.
+- The method returned `0`.
+
+**Result:** A new Error Log record was created successfully.
+## Challenge
+PermiesIntelli Salesforce 30-Day Challenge
+
+**Next:** Day 17/30 🚀
