@@ -589,3 +589,34 @@ Expected message:
 PermiesIntelli Salesforce 30-Day Challenge
 
 **Next:** Day 17/30 🚀
+
+## Day 17 – Settings the Client Can Change
+
+### Objective
+Implement configurable business rules using Custom Metadata Types instead of hardcoding values in Apex.
+
+### What I Built
+- Created a Custom Metadata Type: `Recruiting_Setting__mdt`.
+- Added two fields: `Max_Active_Applications__c` and `Stale_After_Days__c`.
+- Created a Default configuration record with values 1 and 14.
+- Developed the `RecruitingSettings` Apex class to read settings safely.
+- Updated `ApplicationTriggerHandler` to restrict active applications based on the configured limit.
+- Integrated the new method into the existing `ApplicationTrigger`.
+
+### Testing
+- Created an Admin Consultant job opening for Orbit Fintech.
+- Tested Arjun's application with the maximum limit set to 1.
+- Verified that the application was blocked because Arjun already had an active application.
+- Explored changing the limit to 2 without modifying Apex code.
+
+### Bonus Challenge
+Compared Custom Metadata with Custom Settings and Apex constants.
+
+**Learning:** Custom Metadata records can be deployed along with application metadata from a test org to production, making configuration management easier.
+
+### Next
+Day 18 – Continuing the Salesforce 30-Day Challenge.
+
+**Challenge:** PermiesIntelli
+
+#PermiesIntelliSF30 #Salesforce #Apex #CustomMetadata
