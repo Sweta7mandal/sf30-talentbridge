@@ -616,7 +616,31 @@ Compared Custom Metadata with Custom Settings and Apex constants.
 
 ### Next
 Day 18 – Continuing the Salesforce 30-Day Challenge.
-
 **Challenge:** PermiesIntelli
-
 #PermiesIntelliSF30 #Salesforce #Apex #CustomMetadata
+
+# Day 18 – Queueable Apex: Candidate Profile Scoring
+
+## Overview
+Today, I implemented Queueable Apex to calculate candidate profile scores in the background. This helps recruiters identify candidates with more complete profiles.
+
+## What I Built
+- Created a **Profile Score** field on Candidate.
+- Developed `CandidateScoringJob` using Queueable Apex.
+- Calculated scores based on Email, Phone, Experience, and Applications.
+- Used `System.enqueueJob()` to execute scoring asynchronously.
+- Created `CandidateTrigger` to automatically enqueue the job when a new candidate is inserted.
+- Created `CandidateScoringJobTest` to verify the scoring logic.
+
+## Key Learnings
+- Understanding Queueable Apex and asynchronous processing.
+- Using `System.enqueueJob()` to run background jobs.
+- Understanding the difference between `after insert` and `after update`.
+- Testing asynchronous Apex using `Test.startTest()` and `Test.stopTest()`.
+
+## Challenge
+Implemented automatic candidate scoring without making recruiters wait for the scoring process to finish.
+## Next
+Day 19 – Continuing the Salesforce 30-Day TalentBridge Challenge.
+**Challenge:** @PermiesIntelli
+#PermiesIntelliSF30 #Salesforce #SalesforceDeveloper #Apex #QueueableApex #LearningSalesforce
