@@ -644,3 +644,36 @@ Implemented automatic candidate scoring without making recruiters wait for the s
 Day 19 – Continuing the Salesforce 30-Day TalentBridge Challenge.
 **Challenge:** @PermiesIntelli
 #PermiesIntelliSF30 #Salesforce #SalesforceDeveloper #Apex #QueueableApex #LearningSalesforce
+
+## Day 19 – The Night Shift 🌙
+**PermiesIntelli Salesforce 30-Day Challenge**
+
+### Objective
+Automatically identify and flag Applications that have not been updated for a configured number of days using Batch Apex and Scheduled Apex.
+
+### What I Built
+- Created a custom checkbox field `Is_Stale__c` on the Application object.
+- Developed `StaleApplicationBatch` implementing `Database.Batchable<Application__c>` and `Schedulable`.
+- Used `LastModifiedDate` to identify stale applications.
+- Excluded Hired and Rejected applications from processing.
+- Updated stale application records using Batch Apex with a batch size of 200.
+- Scheduled the batch to run automatically every night at 2 AM.
+
+### Testing
+- Temporarily changed `Stale_After_Days__c` to 0 for testing.
+- Executed the batch manually using `Database.executeBatch()`.
+- Verified batch execution through Setup → Apex Jobs.
+- Checked that eligible Applications were marked as stale.
+- Restored `Stale_After_Days__c` to 14.
+- Scheduled the nightly job using `System.schedule()`.
+- 
+### Key Learnings
+- Understanding Batch Apex and its three lifecycle methods: `start()`, `execute()` and `finish()`.
+- Using Scheduled Apex to automate batch execution.
+- Processing large volumes of records efficiently.
+- Working with Cron Expressions.
+- Using Custom Metadata to manage configurable business settings.
+
+**Next:** Day 20 – Continuing the Salesforce 30-Day Challenge 🚀
+**Challenge:** @PermiesIntelli
+#PermiesIntelliSF30 #Salesforce #BatchApex #ScheduledApex #SalesforceDeveloper
